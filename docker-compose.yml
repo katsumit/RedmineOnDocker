@@ -29,7 +29,8 @@ services:
     restart: always
 
   redmine:
-    image: redmine:7.0
+    build: .
+    # image: redmine:7.0
     mem_limit: 2g
     networks:
       - frontend
@@ -53,6 +54,11 @@ services:
       RUBYOPT: "-W0" 
       SSL_CERT_FILE: /tmp/server.crt
       ONLY_SSL_VERIFY_NONE: "true"
+      BUNDLE_USER_CACHE: /tmp/redmine-bundle-cache
+      BUNDLE_APP_CONFIG: /tmp/redmine-bundle-config
+      BUNDLE_FROZEN: "false"
+      BUNDLE_WITHOUT: "development:test"
+      BUNDLE_BUILD__NOKOGIRI: "--use-system-libraries"
     depends_on:
       db:
         condition: service_healthy
